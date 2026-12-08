@@ -1,0 +1,178 @@
+{
+  "_": "Every number of the analysis that is not a universal constant or a unit conversion. Each entry carries its unit and the source that fixes it: a publication, or the section of the manuscript that derives it. Universal constants live in hyperconical/constants.py.",
+
+  "cosmology": {
+    "cosmic_age": {
+      "value": 14.11,
+      "unit": "kpc / (km/s)",
+      "source": "Monjo & Banik (2025). The hyperconical scale is 2c/t_0 with t_0 the cosmic age in these units, which is 13.797 Gyr."
+    },
+    "milgromian_scale": {
+      "value": 1.2e-10,
+      "unit": "m/s^2",
+      "source": "McGaugh, Lelli & Schombert (2016), the canonical a_0 of the radial acceleration relation."
+    },
+    "hubble_constant_halo_models": {
+      "value": 70.0,
+      "unit": "km/s/Mpc",
+      "source": "Brouwer et al. (2021), used by the NFW+2h model so that its halo masses match the published ones. The constrained-halo model instead uses H_0 = 1/t_0, the hyperconical convention."
+    },
+    "matter_density_parameter": {
+      "value": 0.3,
+      "unit": "dimensionless",
+      "source": "Brouwer et al. (2021), for the mean matter density of the two-halo term."
+    },
+    "cosmic_baryon_fraction": {
+      "value": 0.157,
+      "unit": "dimensionless",
+      "source": "Planck Collaboration (2020), Omega_b/Omega_m. Sets M_200 from the baryonic mass where the stellar-to-halo relation does not apply."
+    }
+  },
+
+  "grids": {
+    "_": "Minimisation is by exhaustive grid because chi^2(s) is bimodal. No parameter is quoted with an uncertainty smaller than the step of the grid that produced it, so the steps are part of the result.",
+    "dilution_ratio": {
+      "low": 0.002,
+      "pivot": 1.0,
+      "high": 20.0,
+      "steps_below_pivot": 450,
+      "steps_above_pivot": 251,
+      "unit": "dimensionless",
+      "source": "Manuscript Sect. 2. The two halves are anchored on s = 1 so that the pivot of the symmetry xi_s^2 -> 1/xi_s^2 falls on a node. The lower end is set by the ultra-diffuse galaxies, which reach s ~ 0.002."
+    },
+    "saturation_angle": {
+      "steps": 260,
+      "unit": "radian",
+      "source": "Manuscript Sect. 2, over the domain [arcsin sqrt(5/12), pi/3] of Eq. (A6two), whose edges are in hyperconical/constants.py."
+    },
+    "acceleration_scale": {
+      "low_factor": 0.02,
+      "high_factor": 50.0,
+      "steps": 400,
+      "unit": "multiples of the canonical a_0",
+      "source": "Manuscript Sect. 2, wide enough to hold the cluster scales, which run above ten times the canonical value."
+    },
+    "nfw_scale_radius": {
+      "low": 0.5,
+      "high": 3000.0,
+      "steps": 60,
+      "unit": "kpc",
+      "source": "Manuscript Sect. 2, spanning the dwarf galaxies to the cluster outskirts."
+    },
+    "nfw_scale_density": {
+      "low": 1e-1,
+      "high": 1e7,
+      "steps": 90,
+      "unit": "Msun/kpc^3",
+      "source": "Manuscript Sect. 2."
+    }
+  },
+
+  "bootstrap": {
+    "resamples": {
+      "value": 400,
+      "unit": "count",
+      "source": "Manuscript Sect. 2. Used only where a sample holds a single system, so that no cell of the table is left without an interval."
+    },
+    "seed": {
+      "value": 20260828,
+      "unit": "integer",
+      "source": "Fixed so that the published intervals are reproducible."
+    },
+    "angle_grid_stride": {
+      "value": 8,
+      "unit": "count",
+      "source": "The angle grid is thinned by this factor inside the bootstrap loop; the central value always comes from the full grid fitted to the real data."
+    }
+  },
+
+  "systematics": {
+    "_": "Uncertainty that the point-to-point bars of a sample do not record, in dex on log10 g. It enters every chi^2 in quadrature, sigma_tot^2 = sigma_stat^2 + sigma_sys^2, and leaves the degrees of freedom unchanged. A sample with no defensible published figure is left at zero and its chi^2_nu is an upper limit.",
+    "SPARC": {"value": 0.0, "source": "Distance and inclination act as per-system renormalisations, but we know of no published figure to quote. Upper limit."},
+    "Gastaldello": {"value": 0.04, "source": "Hydrostatic budget: Eckert et al. (2019), Ettori et al. (2019), Pratt et al. (2019). The 10 to 30 per cent bias in mass is 0.02 to 0.06 dex in acceleration in the deep regime; 0.04 is the central value."},
+    "HIFLUGCS": {"value": 0.04, "source": "As Gastaldello."},
+    "CLASH": {"value": 0.0, "source": "Triaxiality and projected structure. No published figure to quote. Upper limit."},
+    "KiDS-1000": {"value": 0.02, "source": "Shear calibration, photometric redshifts and boost corrections: Brouwer et al. (2021)."},
+    "gal-gal WL": {"value": 0.02, "source": "As KiDS-1000: Mistele et al. (2024)."},
+    "UDGs": {"value": 0.0, "source": "Distance and inclination. No published figure to quote. Upper limit."},
+    "MIGHTEE": {"value": 0.06, "source": "The radius is not measured but taken from the size-mass relation of Wang et al. (2016)."},
+    "Milky Way": {"value": 0.0, "source": "The ensemble its interval comes from already samples the baryonic systematic; adding another would count it twice."},
+    "X-COP": {"value": 0.04, "source": "As Gastaldello. The zero and 0.08 dex columns are computed as well to show the sensitivity."}
+  },
+
+  "samples": {
+    "SPARC": {
+      "mass_to_light_disc": {"value": 0.5, "unit": "Msun/Lsun at 3.6 micron", "source": "Lelli, McGaugh & Schombert (2016), the convention of the radial acceleration relation."},
+      "mass_to_light_bulge": {"value": 0.7, "unit": "Msun/Lsun at 3.6 micron", "source": "Lelli, McGaugh & Schombert (2016)."},
+      "point_uncertainty": {"value": 0.10, "unit": "dex", "source": "Lelli et al. (2019), the scatter of the relation about the fitted curve."},
+      "minimum_radii": {"value": 4, "unit": "count", "source": "Leaves nu >= 2 with the two free parameters of the halo models."}
+    },
+    "Gastaldello": {
+      "point_uncertainty": {"value": 0.10, "unit": "dex", "source": "Gastaldello et al. (2007), the spread of the hydrostatic reconstruction."},
+      "radii_per_group": {"value": 15, "unit": "count", "source": "Logarithmic sampling of the published profile between the inner radius and r_Delta."},
+      "inner_radius_fraction": {"value": 0.1, "unit": "fraction of r_s", "source": "Inside this the NFW reconstruction of the source is not constrained."},
+      "inner_radius_floor": {"value": 20.0, "unit": "kpc", "source": "As above, whichever is larger."},
+      "baryon_fraction_cut": {"value": 0.99, "unit": "fraction of M_tot", "source": "Points where the reconstructed baryons reach the total mass carry no information and are dropped."}
+    },
+    "KiDS-1000": {
+      "stellar_masses": {"value": [1.5e10, 3.2e10, 4.6e10, 8.9e10], "unit": "Msun", "source": "Brouwer et al. (2021), the four stellar-mass bins."},
+      "cold_gas_slope": {"value": -0.69, "unit": "dex per dex", "source": "Brouwer et al. (2021), log10 f_cold = slope * log10 M_star + intercept."},
+      "cold_gas_intercept": {"value": 6.63, "unit": "dex", "source": "Brouwer et al. (2021)."}
+    },
+    "MIGHTEE": {
+      "point_uncertainty": {"value": 0.11, "unit": "dex", "source": "Ponomareva et al. (2021), dominated by the size-mass radius."},
+      "helium_correction": {"value": 1.33, "unit": "dimensionless", "source": "Standard conversion from H I mass to total neutral gas mass."}
+    },
+    "Milky Way": {
+      "velocity_uncertainty_floor": {"value": 3.0, "unit": "km/s", "source": "Eilers et al. (2019); below this the quoted errors are smaller than the systematic of the rotation-curve reconstruction."},
+      "stellar_mass": {"value": 5.43e10, "unit": "Msun", "source": "McMillan (2017), the same source as the baryonic model."}
+    }
+  },
+
+  "vicinity_model": {
+    "_": "The s/r_m chain fitted to the X-COP clusters, where the baryonic mass enclosed within r_m is diluted over a sphere of radius r_g = s r_m.",
+    "matter_radius_floor": {
+      "value": 40.0,
+      "unit": "kpc",
+      "source": "Manuscript Sect. 2. Inside it the brightest cluster galaxy dominates and the hydrostatic reconstruction stops resolving a cluster-scale vicinity."
+    },
+    "vicinity_radius_grid": {
+      "low": 100.0, "high": 3000.0, "step": 50.0, "unit": "kpc",
+      "source": "Manuscript Sect. 3.4, wide enough that the fitted radius, 300 to 500 kpc, is interior to the grid."
+    },
+    "dilution_ratio_grid": {
+      "low": 0.002, "pivot": 1.0, "high": 20.0,
+      "steps_below_pivot": 300, "steps_above_pivot": 151,
+      "unit": "dimensionless",
+      "source": "As the main grid, thinned because the X-COP chain is fitted cluster by cluster over three parameters."
+    },
+    "saturation_angle_steps": {"value": 120, "unit": "count", "source": "Manuscript Sect. 3.4."},
+    "saturation_angle_steps_table": {"value": 40, "unit": "count", "source": "Thinned grid used for the three-parameter row, where the search is over a product of three grids."},
+    "acceleration_scale_grid": {
+      "low_factor": 0.02, "high_factor": 60.0, "steps": 260,
+      "unit": "multiples of the canonical a_0",
+      "source": "For the a-MOND comparison row of Table 2."
+    },
+    "systematics_shown": {"value": [0.0, 0.04, 0.08], "unit": "dex", "source": "The adopted value is 0.04; the other two are reported to show the sensitivity."}
+  },
+
+  "halo_models": {
+    "_": "Two cold dark matter comparisons. The constrained halo has no free parameter, and the NFW+2h of Brouwer et al. (2021) fits one halo mass per system with the two-halo amplitude frozen after a single global fit.",
+    "moster_characteristic_mass": {"value": 3.8904514499428046e11, "unit": "Msun", "source": "Moster, Naab & White (2013), z = 0: log10 M_1 = 11.590."},
+    "moster_normalisation": {"value": 0.0351, "unit": "dimensionless", "source": "Moster, Naab & White (2013), z = 0."},
+    "moster_low_mass_slope": {"value": 1.376, "unit": "dimensionless", "source": "Moster, Naab & White (2013), z = 0."},
+    "moster_high_mass_slope": {"value": 0.608, "unit": "dimensionless", "source": "Moster, Naab & White (2013), z = 0."},
+    "concentration_intercept": {"value": 0.905, "unit": "dex", "source": "Dutton & Maccio (2014), c_200 of an NFW halo at z = 0."},
+    "concentration_slope": {"value": -0.101, "unit": "dex per dex", "source": "Dutton & Maccio (2014)."},
+    "concentration_pivot_mass": {"value": 1e12, "unit": "Msun/h", "source": "Dutton & Maccio (2014); the NFW+2h model divides it by h = 0.7, as the source code of Brouwer et al. (2021) does."},
+    "cluster_regime_threshold": {"value": 3e12, "unit": "Msun", "source": "Above this baryonic mass the baryons are cluster gas and the stellar-to-halo relation does not apply, so M_200 comes from the cosmic baryon fraction."},
+    "two_halo_exponent": {"value": 1.2, "unit": "dimensionless", "source": "Brouwer et al. (2021), the power-law slope of the two-halo correlation term."},
+    "galaxy_bias_breakpoints": {
+      "value": [[11.0, 0.65, 0.35], [12.0, 1.00, 0.70], [13.0, 1.70, 0.0]],
+      "unit": "log10 M_h, bias at the breakpoint, slope above it",
+      "source": "Brouwer et al. (2021), the piecewise bias function of their published code."
+    },
+    "two_halo_amplitude_bounds": {"value": [0.1, 30.0], "unit": "dimensionless", "source": "Search interval for the single global fit of xi_0; the published value is 14.8."},
+    "halo_mass_bounds": {"value": [9.0, 15.8], "unit": "log10 Msun", "source": "Search interval for the one free parameter of the NFW+2h model."}
+  }
+}

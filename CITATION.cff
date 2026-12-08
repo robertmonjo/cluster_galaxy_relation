@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "hyperconical: gravity from galaxy to cluster scales"
+version: 0.1.0
+authors:
+  - family-names: Monjo
+    given-names: Robert
+    orcid: "https://orcid.org/0000-0003-3100-2394"
+    affiliation: "CUNEF University"
+license: MIT
+keywords:
+  - modified gravity
+  - radial acceleration relation
+  - galaxy clusters
+  - weak lensing
+  - HMG
+  - MOND
+  - dark matter
+  - reproducibility
+abstract: >
+  Reproduction package for 'Hyperconical gravity from galaxy to cluster scales'
+  (R. Monjo, 2026, in preparation). Hyperconical modified gravity obtains a
+  system-dependent acceleration scale from the angle at which a system is
+  projected in an expanding universe, with no new constant: the scale is 2c/t_0,
+  set by the cosmic age. The derivation of that angle is repeated with its
+  saturation value left free, and the one- and two-parameter forms are fitted to
+  211 systems and 3936 measurements, from six ultra-diffuse galaxies to twenty
+  lensing clusters, then scored against Milgromian dynamics and against an NFW
+  halo with a two-halo term on the same statistic. Includes the published
+  measurements, the fitting library, and the scripts that rebuild the three
+  tables and the figure of the paper.
+preferred-citation:
+  type: article
+  title: "Hyperconical gravity from galaxy to cluster scales"
+  authors:
+    - family-names: Monjo
+      given-names: Robert
+      orcid: "https://orcid.org/0000-0003-3100-2394"
+  year: 2026
+  notes: "in preparation"
