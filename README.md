@@ -1,5 +1,7 @@
 # Hyperconical gravity from galaxy to cluster scales
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971553.svg)](https://doi.org/10.5281/zenodo.24971553)
+
 Reproduction package for the paper of the same name by Robert Monjo. It reads the
 published measurements in `data/`, fits every model the paper scores, and writes the three
 tables and the figure of the manuscript.
